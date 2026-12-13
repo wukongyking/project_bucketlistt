@@ -17,6 +17,10 @@ import { GeminiLiveAssistant } from './ai/GeminiLiveAssistant';
 import { WorldLoader } from './landing/world/WorldLoader';
 import { CardShowcase } from './landing/CardShowcase';
 import { InteractiveBox } from './landing/InteractiveBox';
+import { EgoNotificationBar } from './landing/EgoNotificationBar';
+import { CommunitySection } from './landing/CommunitySection';
+import { DareTab } from './landing/DareTab';
+import { CommitmentTab } from './landing/CommitmentTab';
 import '../styles/landing.css';
 
 const FILTER_GROUPS: Array<{ id: RishikeshFilterGroup; label: string }> = [
@@ -28,6 +32,9 @@ const FILTER_GROUPS: Array<{ id: RishikeshFilterGroup; label: string }> = [
 export const DiscoveryGrid: React.FC = () => {
   const [selectedGroup, setSelectedGroup] = useState<RishikeshFilterGroup>('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeSocialTab, setActiveSocialTab] = useState<
+    'community' | 'dare' | 'commitment'
+  >('community');
 
   const quickActivities = useMemo(
     () => ACTIVITIES.filter((act) => act.kind === 'activity'),
@@ -295,6 +302,45 @@ export const DiscoveryGrid: React.FC = () => {
           </div>
         )}
       </main>
+
+      {/* Community, Parent Checkpoint, Dare & Commitment Hub */}
+      <section className="relative z-10 mx-auto max-w-7xl px-4 pb-24 sm:px-6">
+        <div className="mb-5 flex flex-wrap items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setActiveSocialTab('community')}
+            className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer ${
+              activeSocialTab === 'community' ? 'ppt-pill-active' : 'ppt-pill'
+            }`}
+          >
+            Community &amp; Parent Checkpoint
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSocialTab('dare')}
+            className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer ${
+              activeSocialTab === 'dare' ? 'ppt-pill-active' : 'ppt-pill'
+            }`}
+          >
+            Dare &amp; Referrals
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveSocialTab('commitment')}
+            className={`rounded-full px-4 py-2 text-xs font-bold cursor-pointer ${
+              activeSocialTab === 'commitment' ? 'ppt-pill-active' : 'ppt-pill'
+            }`}
+          >
+            Trip Commitment
+          </button>
+        </div>
+
+        {activeSocialTab === 'community' && <CommunitySection />}
+        {activeSocialTab === 'dare' && <DareTab />}
+        {activeSocialTab === 'commitment' && <CommitmentTab />}
+      </section>
+
+      <EgoNotificationBar />
     </div>
   );
 };
