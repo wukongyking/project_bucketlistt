@@ -19,6 +19,9 @@ import {
 } from '../../../components/ActivityIcon';
 import { ThemeToggle } from '../../../components/ThemeToggle';
 import { GeminiLiveAssistant } from '../../../components/ai/GeminiLiveAssistant';
+import { WorldLoader } from '../../../components/landing/world/WorldLoader';
+import { InteractiveBox } from '../../../components/landing/InteractiveBox';
+import '../../../styles/landing.css';
 
 interface ActivityPageProps {
   params: Promise<{ slug: string }>;
@@ -53,37 +56,39 @@ export default async function ActivityDetailPage({ params }: ActivityPageProps) 
   const accentClass = getActivityAccentClasses(activity.slug);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div className="ppt-landing">
+      <WorldLoader />
+
       {/* Clean Sticky Top Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/88 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/90">
+      <header className="ppt-topbar sticky top-0 z-40">
         <div className="mx-auto flex h-16 max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-slate-300 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-slate-700"
+              className="ppt-pill inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Rishikesh</span>
+              <span className="hidden sm:inline">bucketlistt</span>
             </Link>
 
             <span
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border ${accentClass}`}
+              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#141414] ${accentClass}`}
             >
               <ActivityIcon slug={activity.slug} className="h-4 w-4" />
             </span>
 
             <div className="min-w-0">
-              <h1 className="truncate text-sm font-bold text-slate-900 dark:text-white sm:text-base">
+              <h1 className="truncate text-sm font-bold text-[#141414] sm:text-base">
                 {activity.title}
               </h1>
-              <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <div className="flex items-center gap-2 text-[11px] font-medium text-[#141414]/75">
                 <span className="inline-flex items-center gap-1 truncate">
-                  <MapPin className="h-3 w-3 text-orange-500 shrink-0" />
+                  <MapPin className="h-3 w-3 text-[#E32919] shrink-0" />
                   {activity.locationLabel}
                 </span>
                 <span className="hidden sm:inline">•</span>
                 <span className="hidden sm:inline-flex items-center gap-1">
-                  <Clock className="h-3 w-3 text-sky-500 shrink-0" />
+                  <Clock className="h-3 w-3 text-[#1385a8] shrink-0" />
                   {activity.durationLabel}
                 </span>
               </div>
@@ -98,50 +103,56 @@ export default async function ActivityDetailPage({ params }: ActivityPageProps) 
       </header>
 
       {/* Main Responsive Two-Column Stage */}
-      <main className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
+      <main className="relative z-10 mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_390px] xl:grid-cols-[minmax(0,1fr)_410px] lg:items-start">
           {/* Primary Column */}
           <div className="min-w-0 space-y-6">
-            <SpatialViewerContainer activity={activity} initialMode="360" />
+            <div className="ppt-card-cream rounded-3xl p-3 sm:p-4">
+              <SpatialViewerContainer activity={activity} initialMode="360" />
+            </div>
 
             {/* Clean Overview & Safety Pair */}
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900/60">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">
+              <InteractiveBox className="ppt-card-cream rounded-2xl p-5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#E32919]">
                   Highlights
                 </h2>
-                <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                <ul className="mt-3 space-y-2.5 text-xs font-medium leading-relaxed text-[#141414]">
                   {activity.highlights.map((item) => (
                     <li key={item} className="flex items-start gap-2">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#047857]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
-              </section>
+              </InteractiveBox>
 
-              <section className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs dark:border-slate-800 dark:bg-slate-900/60">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">
+              <InteractiveBox className="ppt-card-cream rounded-2xl p-5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-[#09456b]">
                   Safety &amp; Check-In
                 </h2>
-                <ul className="mt-3 space-y-2.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                <ul className="mt-3 space-y-2.5 text-xs font-medium leading-relaxed text-[#141414]">
                   {activity.safetyNotes.map((note) => (
                     <li key={note} className="flex items-start gap-2">
-                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-500" />
+                      <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E32919]" />
                       <span>{note}</span>
                     </li>
                   ))}
                 </ul>
-              </section>
+              </InteractiveBox>
             </div>
 
-            <PhotoGalleryStrip activity={activity} />
+            <div className="ppt-card-cream rounded-3xl p-4">
+              <PhotoGalleryStrip activity={activity} />
+            </div>
 
-            <ReviewsSection activity={activity} />
+            <div className="ppt-card-cream rounded-3xl p-4">
+              <ReviewsSection activity={activity} />
+            </div>
           </div>
 
           {/* Sticky Booking Sidebar */}
-          <div className="w-full">
+          <div className="ppt-card-cream w-full rounded-3xl p-2">
             <BookingPanel activity={activity} />
           </div>
         </div>
