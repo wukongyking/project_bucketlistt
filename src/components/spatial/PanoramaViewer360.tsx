@@ -295,7 +295,7 @@ export const PanoramaViewer360: React.FC<PanoramaViewer360Props> = ({
     viewerRef.current?.animate({
       yaw: angle.yaw,
       pitch: angle.pitch,
-      speed: '750ms',
+      speed: 750,
     });
   };
 
