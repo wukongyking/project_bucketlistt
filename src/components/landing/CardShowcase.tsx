@@ -3,12 +3,11 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MapPin, Star } from 'lucide-react';
-import type { RishikeshActivity } from '../../data/activities';
-import { formatIndianNumber } from '../../lib/format';
+import type { ActivityCatalogItem } from '../../data/activities';
 import { InteractiveBox } from './InteractiveBox';
 
 interface CardShowcaseProps {
-  items: RishikeshActivity[];
+  items: ActivityCatalogItem[];
 }
 
 export const CardShowcase: React.FC<CardShowcaseProps> = ({ items }) => {

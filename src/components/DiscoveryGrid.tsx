@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { ACTIVITIES, RishikeshFilterGroup } from '../data/activities';
 import { trackInterestEvent } from '../lib/aiInterestTracker';
-import { formatIndianNumber } from '../lib/format';
 import { ActivityIcon, getActivityAccentClasses } from './ActivityIcon';
 import { ThemeToggle } from './ThemeToggle';
 import { GeminiLiveAssistant } from './ai/GeminiLiveAssistant';
